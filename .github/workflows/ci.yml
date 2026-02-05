@@ -1,0 +1,27 @@
+name: CI Pipeline
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie kodu (Checkout)
+        uses: actions/checkout@v3
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Instalacja zależności
+        run: |
+          pip install -r requirements.txt
+
+      - name: Sprawdzanie składni (Lint)
+        run: |
+          pylint app.py || true
+
+      - name: Testy jednostkowe
+        run: |
+          pytest
